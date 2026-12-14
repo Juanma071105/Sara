@@ -1,0 +1,97 @@
+:root{--red:#c1121f;--gold:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#000;color:#fff;font-family:"Caveat",cursive;overflow-x:hidden}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+
+/* estrellitas del fondo */
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.8}}
+
+/* pantalla de inicio */
+.intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;gap:10px;
+  text-align:center;cursor:pointer;transition:opacity .7s}
+.intro.hide{opacity:0;pointer-events:none}
+.intro-gift{font-size:4.5rem;animation:pulse 1.2s ease-in-out infinite}
+.intro p{font-size:1.8rem;color:var(--gold)}
+@keyframes pulse{50%{transform:scale(1.15) rotate(-4deg)}}
+
+/* tarjeta */
+.card{container-type:inline-size;position:relative;width:min(94vw,420px);aspect-ratio:5/6.1;
+  background:radial-gradient(circle at 70% 30%,#1b1b1b,#000 70%);border-radius:10px;overflow:hidden;
+  box-shadow:0 0 40px rgba(193,18,31,.25)}
+.card > *{position:absolute}
+
+/* marco */
+.frame{left:0;top:6%;width:60%;height:62%;border:1.2cqw solid var(--red);border-left:0;
+  display:flex;flex-direction:column;align-items:center;padding-top:4.5cqw;text-align:center;
+  clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+.start .frame{clip-path:inset(-2px -2px -2px 0)}
+.nombre{font-family:"Londrina Solid",sans-serif;font-weight:900;font-size:15cqw;line-height:1;
+  color:transparent;-webkit-text-stroke:.45cqw #fff;
+  background:radial-gradient(circle,#fff 1.1px,transparent 1.5px) 0 0/5px 5px;
+  -webkit-background-clip:text;background-clip:text;
+  opacity:0;scale:.6;transition:opacity .8s 1s,scale .8s 1s cubic-bezier(.3,1.6,.5,1)}
+.flourish{width:46cqw;margin:1.5cqw 0 3cqw;opacity:0;transition:opacity .8s 1.4s}
+.feliz{font-family:"Cabin Sketch",cursive;font-size:10.5cqw;line-height:1.05;
+  opacity:0;translate:0 4cqw;transition:opacity .8s 1.8s,translate .8s 1.8s}
+.start .nombre{opacity:1;scale:1}
+.start .flourish{opacity:1}
+.start .feliz{opacity:1;translate:0 0}
+.mensaje{position:absolute;left:3cqw;right:3cqw;bottom:5cqw;font-size:5.6cqw;line-height:1.05;color:var(--gold);
+  opacity:0;translate:0 3cqw;transition:opacity .9s,translate .9s}
+.party .mensaje{opacity:1;translate:0 0}
+
+/* globos */
+.balloons{inset:0;pointer-events:none}
+.balloon{position:absolute;left:var(--l);top:var(--t);width:var(--w);aspect-ratio:.82;
+  border-radius:50% 50% 48% 48%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.85) 0 7%,transparent 9%),
+             radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 78%);
+  translate:0 140%;opacity:0;
+  transition:translate 1.6s calc(1.2s + var(--i)*.18s) cubic-bezier(.2,.9,.25,1),opacity .6s calc(1.2s + var(--i)*.18s);
+  animation:bob var(--s) ease-in-out infinite alternate;transform-origin:50% 120%}
+.start .balloon{translate:0 0;opacity:1}
+.balloon::before{content:"";position:absolute;left:50%;top:99%;width:1px;height:26cqw;background:rgba(255,255,255,.55)}
+.balloon::after{content:"";position:absolute;left:46%;top:97%;width:8%;height:6%;background:var(--c2);
+  clip-path:polygon(50% 0,0 100%,100% 100%)}
+@keyframes bob{from{transform:translateY(-1.5cqw) rotate(-4deg)}to{transform:translateY(1.5cqw) rotate(4deg)}}
+.party .balloon{animation-duration:2s}
+
+/* cupcake, plato, regalo */
+.cupcake,.plate,.gift{opacity:0;translate:0 8cqw;transition:opacity .9s,translate .9s cubic-bezier(.2,.9,.3,1)}
+.cupcake{left:1%;top:66%;width:20cqw;z-index:2;transition-delay:2.2s}
+.plate{left:12%;bottom:0;width:58%;transition-delay:2.5s}
+.gift{right:0;bottom:0;width:40%;transition-delay:2.8s}
+.start .cupcake,.start .plate,.start .gift{opacity:1;translate:0 0}
+.cupcake,.plate{pointer-events:none}
+.plate{pointer-events:auto;cursor:pointer}
+.gift svg{width:100%;display:block}
+.bow{transform-origin:86px 46px;animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-3deg)}}
+.tag{position:absolute;left:-4%;top:-2%;z-index:2;background:#b3001b;color:#fff;font-size:4.6cqw;line-height:1;
+  padding:1.2cqw 2cqw;border-radius:1cqw;rotate:-62deg;transform-origin:left bottom;
+  box-shadow:0 0 0 .5cqw #8a0010 inset;text-align:center}
+
+/* vela */
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .25s ease-in-out infinite alternate;
+  transition:transform .4s,opacity .4s}
+@keyframes flick{from{transform:scale(1,1) rotate(-5deg)}to{transform:scale(.88,1.14) rotate(5deg)}}
+.out .flame{animation:none;transform:scale(0);opacity:0}
+.smoke{fill:none;stroke:#cfcfcf;stroke-width:2;stroke-linecap:round;opacity:0}
+.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
+
+/* botones */
+.blow{font-family:"Caveat",cursive;font-size:1.5rem;color:#fff;background:var(--red);border:0;border-radius:999px;
+  padding:6px 22px;cursor:pointer;transition:transform .2s,background .2s}
+.blow:hover{transform:scale(1.06);background:#e0192a}
+.sound{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);background:rgba(193,18,31,.6);color:#fff;font-size:1.2rem;cursor:pointer}
+.sound.off{opacity:.5;text-decoration:line-through}
+
+/* confeti */
+.conf{position:fixed;top:-14px;width:9px;height:14px;z-index:40;pointer-events:none;animation:fall var(--d) linear forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

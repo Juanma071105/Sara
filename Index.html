@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Cumpleaños</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Cabin+Sketch:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- pantalla de inicio (necesaria para que el navegador permita la música) -->
+<div class="intro" id="intro">
+  <div class="intro-gift">🎁</div>
+  <p>Toca para comenzar</p>
+</div>
+
+<main>
+  <div class="card" id="card">
+
+    <!-- marco rojo con el texto -->
+    <section class="frame">
+      <h1 class="nombre" id="nombre">Ahijada</h1>
+      <svg class="flourish" viewBox="0 0 204 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+        <path d="M4 28 C20 28 28 6 46 11 C58 15 52 36 40 31 C30 27 40 13 62 20 C74 24 82 30 100 30"/>
+        <path transform="translate(204 0) scale(-1 1)" d="M4 28 C20 28 28 6 46 11 C58 15 52 36 40 31 C30 27 40 13 62 20 C74 24 82 30 100 30"/>
+      </svg>
+      <h2 class="feliz">Feliz<br>Cumpleaños</h2>
+      <p class="mensaje" id="mensaje"></p>
+    </section>
+
+    <!-- globos -->
+    <div class="balloons">
+      <i class="balloon" style="--l:60%;--t:7%;--w:18cqw;--c1:#ff5a5a;--c2:#9b0000;--i:0;--s:5s"></i>
+      <i class="balloon" style="--l:82%;--t:3%;--w:14cqw;--c1:#ffffff;--c2:#8d8d8d;--i:1;--s:6s"></i>
+      <i class="balloon" style="--l:71%;--t:19%;--w:16cqw;--c1:#ff4b4b;--c2:#a30000;--i:2;--s:5.5s"></i>
+      <i class="balloon" style="--l:79%;--t:29%;--w:13cqw;--c1:#7be36a;--c2:#17640f;--i:3;--s:4.6s"></i>
+      <i class="balloon" style="--l:57%;--t:30%;--w:17cqw;--c1:#ffb84d;--c2:#d1580a;--i:4;--s:6.2s"></i>
+      <i class="balloon" style="--l:66%;--t:48%;--w:12cqw;--c1:#4aa8ff;--c2:#06348f;--i:5;--s:5s"></i>
+      <i class="balloon" style="--l:82%;--t:44%;--w:14cqw;--c1:#ffe45e;--c2:#d98f00;--i:6;--s:5.8s"></i>
+    </div>
+
+    <!-- cupcake -->
+    <svg class="cupcake" viewBox="0 0 100 110" aria-hidden="true">
+      <path d="M16 60 L84 60 L75 103 Q50 110 25 103Z" fill="#3a2217"/>
+      <g stroke="#5c3a28" stroke-width="2"><path d="M30 62 L34 106"/><path d="M42 62 L43 108"/><path d="M54 62 L54 108"/><path d="M66 62 L64 107"/><path d="M76 62 L72 105"/></g>
+      <ellipse cx="50" cy="55" rx="37" ry="17" fill="#5e3a24"/>
+      <ellipse cx="50" cy="40" rx="29" ry="14" fill="#74482d"/>
+      <ellipse cx="50" cy="27" rx="19" ry="10" fill="#8a5937"/>
+      <g fill="#1d0f08"><rect x="30" y="22" width="5" height="1.6" transform="rotate(30 30 22)"/><rect x="48" y="16" width="5" height="1.6" transform="rotate(-20 48 16)"/><rect x="60" y="27" width="5" height="1.6" transform="rotate(50 60 27)"/><rect x="40" y="34" width="5" height="1.6" transform="rotate(-40 40 34)"/><rect x="66" y="40" width="5" height="1.6"/><rect x="26" y="44" width="5" height="1.6" transform="rotate(20 26 44)"/></g>
+    </svg>
+
+    <!-- plato con torta y vela -->
+    <svg class="plate" id="cake" viewBox="0 0 260 150" aria-label="Torta con vela">
+      <defs>
+        <pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#37b6d9"/>
+        </pattern>
+      </defs>
+      <ellipse cx="130" cy="108" rx="126" ry="36" fill="#f2f2f2"/>
+      <ellipse cx="130" cy="108" rx="98" ry="25" fill="#dcdcdc"/>
+      <g stroke="#1b1b1b" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M6 118 q18 -10 40 -2"/><path d="M214 100 q20 -8 38 4"/><path d="M200 130 q18 -4 36 -14"/>
+      </g>
+      <!-- bola de helado -->
+      <circle cx="68" cy="96" r="27" fill="#f1e7c8"/>
+      <ellipse cx="58" cy="84" rx="9" ry="5" fill="#fff" opacity=".6"/>
+      <path d="M44 106 q24 18 48 0 q-4 14 -24 16 q-20 -2 -24 -16z" fill="#e3d6b0"/>
+      <!-- porción -->
+      <polygon points="108,60 196,50 218,68 124,80" fill="#2a170f"/>
+      <path d="M116 66 q16 -8 30 -2 t30 -8 t26 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <polygon points="124,80 218,68 218,112 124,124" fill="#3b2216"/>
+      <polygon points="124,92 218,80 218,86 124,98" fill="#efe3c6"/>
+      <polygon points="124,106 218,94 218,99 124,111" fill="#efe3c6"/>
+      <polygon points="108,60 124,80 124,124 108,102" fill="#24130c"/>
+      <!-- vela -->
+      <g class="candle">
+        <rect x="146" y="16" width="8" height="44" rx="2" fill="url(#stripe)" stroke="#2a8ca8" stroke-width=".8"/>
+        <path class="smoke" d="M150 10 q-6 -8 0 -16 t0 -14"/>
+        <g class="flame"><ellipse cx="150" cy="8" rx="5" ry="11" fill="#ff9f1c"/><ellipse cx="150" cy="11" rx="2.4" ry="6" fill="#fff0a0"/></g>
+      </g>
+    </svg>
+
+    <!-- regalo -->
+    <div class="gift">
+      <div class="tag" id="tag">Con cariño<br>para ti...</div>
+      <svg viewBox="0 0 170 150" aria-hidden="true">
+        <defs>
+          <pattern id="gs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+            <rect width="10" height="10" fill="#161616"/><rect width="4" height="10" fill="#4a4a4a"/>
+          </pattern>
+        </defs>
+        <rect x="22" y="62" width="128" height="80" fill="url(#gs)"/>
+        <rect x="14" y="46" width="144" height="24" fill="url(#gs)" stroke="#000"/>
+        <rect x="78" y="46" width="16" height="96" fill="#d4121f"/>
+        <rect x="14" y="52" width="144" height="10" fill="#d4121f"/>
+        <g class="bow">
+          <path d="M86 46 C40 -6 22 38 80 48Z" fill="#e0192a" stroke="#8a0610" stroke-width="1.5"/>
+          <path d="M86 46 C132 -6 150 38 92 48Z" fill="#e0192a" stroke="#8a0610" stroke-width="1.5"/>
+          <path d="M86 47 L58 78 L68 80 L88 56Z" fill="#b30f1c"/>
+          <path d="M86 47 L114 78 L104 80 L84 56Z" fill="#b30f1c"/>
+          <circle cx="86" cy="46" r="8" fill="#c1121f" stroke="#8a0610" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <button class="blow" id="blow">Soplar la vela 🕯️</button>
+</main>
+
+<audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+<button class="sound" id="sound" aria-label="Activar o silenciar música">♪</button>
+
+<script src="script.js"></script>
+</body>
+</html>
